@@ -145,11 +145,12 @@ const DECOR = {
     `<div class="stage-floor"></div>`,
   ].join(''),
   notnhac: () => [
-    `<div class="staff staff-1"><i></i><i></i><i></i><i></i><i></i></div>`,
-    `<div class="staff staff-2"><i></i><i></i><i></i><i></i><i></i></div>`,
-    ...Array.from({ length: 28 }, () => `<div class="twinkle" style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:-${(Math.random() * 3).toFixed(2)}s"></div>`),
-    ...floaters(['♪', '♫', '♩', '♬', '🎼', '⭐'], 18, true),
-    `<div class="moon">🌙</div>`,
+    `<div class="rainbow"></div>`,
+    ...Array.from({ length: 3 }, (_, i) => `<div class="cloud" style="top:${6 + i * 16}%;animation-duration:${40 + i * 10}s;animation-delay:-${i * 13}s;transform:scale(${0.55 + i * 0.2})"></div>`),
+    ...Array.from({ length: 7 }, (_, i) => `<div class="balloon" style="left:${6 + i * 14}%;--bc:${['#ff6b8b', '#ffb703', '#4cc9f0', '#6fcf6f', '#a66cff', '#ff8a3d', '#f15bb5'][i]};animation-duration:${14 + (i % 3) * 4}s;animation-delay:-${i * 2.7}s"></div>`),
+    ...Array.from({ length: 20 }, (_, i) => `<div class="floater glyph" style="left:${(i * 53) % 100}%;color:${['#ff5c8a', '#ff8a3d', '#2fa84f', '#4c8cf0', '#a66cff'][i % 5]};animation-duration:${11 + (i * 7) % 12}s;animation-delay:-${(i * 1.9) % 11}s;font-size:${1.4 + (i % 4) * 0.5}rem">${['♪', '♫', '♩', '♬'][i % 4]}</div>`),
+    ...Array.from({ length: 3 }, (_, i) => `<div class="butterfly" style="top:${25 + i * 22}%;animation-duration:${18 + i * 6}s;animation-delay:-${i * 5}s">🦋</div>`),
+    `<div class="piano"></div>`,
   ].join(''),
 };
 

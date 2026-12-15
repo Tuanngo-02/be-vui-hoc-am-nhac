@@ -26,7 +26,42 @@ body[data-theme='nhaccu'] {
   background: radial-gradient(ellipse at 50% 30%, #ffe2b8 0%, #ffb37a 45%, #e8735a 80%, #b34a4a 100%);
 }
 body[data-theme='notnhac'] {
-  background: linear-gradient(160deg, #3a2a7a 0%, #6a4bc4 40%, #c26fd6 75%, #ff9ccc 100%);
+  background: linear-gradient(180deg, #c9f3ff 0%, #e6fff1 45%, #fff3d9 75%, #ffe0ec 100%);
+}
+
+/* vườn âm nhạc cầu vồng (trò nốt nhạc) */
+.rainbow {
+  position: absolute; left: 50%; top: 18vh; width: 120vw; height: 120vw; translate: -50% 0; border-radius: 50%;
+  background: radial-gradient(circle, transparent 54%, rgba(166, 108, 255, 0.28) 54% 57%, rgba(76, 140, 240, 0.28) 57% 60%,
+    rgba(111, 207, 111, 0.3) 60% 63%, rgba(255, 214, 10, 0.32) 63% 66%, rgba(255, 138, 61, 0.3) 66% 69%, rgba(255, 92, 138, 0.3) 69% 72%, transparent 72%);
+  animation: rainbowGlow 6s ease-in-out infinite;
+}
+@keyframes rainbowGlow { 50% { opacity: 0.6; scale: 1.02; } }
+.balloon {
+  position: absolute; bottom: -20%; width: 46px; height: 56px; border-radius: 50% 50% 48% 48%;
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.7) 0 12%, transparent 13%), var(--bc);
+  opacity: 0.85; animation: balloon linear infinite;
+}
+.balloon::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1.5px; height: 60px; background: rgba(90, 70, 50, 0.4); }
+@keyframes balloon {
+  0% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-65vh) translateX(25px) rotate(5deg); }
+  100% { transform: translateY(-130vh) rotate(-4deg); }
+}
+.butterfly { position: absolute; left: -6%; font-size: 1.8rem; animation: flutter linear infinite; }
+@keyframes flutter {
+  0% { left: -6%; transform: translateY(0) scaleX(1); }
+  25% { transform: translateY(-40px) scaleX(0.6); }
+  50% { transform: translateY(20px) scaleX(1); }
+  75% { transform: translateY(-25px) scaleX(0.6); }
+  100% { left: 106%; transform: translateY(0) scaleX(1); }
+}
+.piano {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 9vh;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 28px, #2b2b3a 28px 46px, transparent 46px 64px, #2b2b3a 64px 82px, transparent 82px 140px) top / 100% 58% no-repeat,
+    repeating-linear-gradient(90deg, #fff 0 34px, #d8d8e2 34px 36px);
+  border-top: 6px solid #ff8a3d; box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.12);
 }
 
 #decor { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
@@ -75,7 +110,7 @@ body[data-theme='home'] .hill-b { background: #b0e8a0; }
   position: absolute; bottom: -10%; opacity: 0.75;
   animation: rise linear infinite;
 }
-.floater.glyph { color: #fff; text-shadow: 0 0 10px rgba(255, 255, 255, 0.8); font-weight: 800; }
+.floater.glyph { font-weight: 800; text-shadow: 0 2px 0 #fff; }
 @keyframes rise {
   0% { transform: translateY(0) rotate(0); opacity: 0; }
   10% { opacity: 0.8; }
@@ -129,7 +164,7 @@ body[data-theme='home'] .hill-b { background: #b0e8a0; }
 /* ---------------- Màn hình ---------------- */
 .screen { position: fixed; inset: 0; z-index: 1; display: none; }
 .screen.active { display: flex; animation: screenIn 0.5s ease; }
-@keyframes screenIn { from { opacity: 0; transform: scale(0.97); } }
+@keyframes screenIn { from { transform: scale(0.97); } }
 
 /* ---------------- Trang chủ ---------------- */
 #home { flex-direction: column; align-items: center; padding: 3vh 3vw 2vh; overflow-y: auto; }
@@ -333,7 +368,7 @@ body[data-theme='notnhac'] .instruction { color: #3a1f6b; }
 .btn-replay:hover { transform: translateY(-0.2cqw) scale(1.05); }
 .btn-replay:active { transform: translateY(0.25cqw); box-shadow: none; }
 .credit-in { left: 1%; top: 96.3%; font-size: 0.85cqw; color: rgba(40, 30, 20, 0.6); }
-body[data-theme='notnhac'] .credit-in,
+
 body[data-theme='nhaccu'] .credit-in { color: rgba(255, 255, 255, 0.75); }
 
 /* hiệu ứng tia sáng */
