@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bé vui học Âm nhạc – Trò chơi kéo thả</title>
+  <meta name="description" content="Tổng hợp trò chơi kéo thả cho bé: nối hình con chim, nhạc cụ và nốt nhạc với tên đúng." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="home">
+  <!-- Phông nền động, đổi theo từng trò chơi -->
+  <div id="decor" aria-hidden="true"></div>
+
+  <!-- TRANG CHỦ -->
+  <main id="home" class="screen active">
+    <header class="home-head">
+      <h1 class="home-title">
+        <span>B</span><span>é</span>&nbsp;<span>v</span><span>u</span><span>i</span>&nbsp;<span>h</span><span>ọ</span><span>c</span>
+        <em>Âm nhạc</em>
+      </h1>
+      <p class="home-sub">Chọn một trò chơi rồi kéo hình vào đúng ô tên nhé!</p>
+    </header>
+
+    <div class="home-body">
+      <div class="home-guide">
+        <img src="assets/common/guide.png" alt="Bạn nhỏ hướng dẫn" class="guide-img" draggable="false" />
+        <div class="home-bubble">Chào bé! Mình cùng chơi nhé! 🎶</div>
+      </div>
+
+      <nav class="game-list" id="gameList"></nav>
+    </div>
+
+    <footer class="credit">Hình minh họa: Twemoji (CC BY 4.0)</footer>
+  </main>
+
+  <!-- MÀN CHƠI -->
+  <section id="game" class="screen" aria-live="polite">
+    <div class="stage" id="stage"></div>
+  </section>
+
+  <div class="rotate-hint" aria-hidden="true">
+    <div class="rotate-phone">📱</div>
+    <p>Bé xoay ngang màn hình để chơi vui hơn nhé!</p>
+  </div>
+
+  <audio id="sndDung" src="assets/sounds/dung.mp3" preload="auto"></audio>
+  <audio id="sndSai" src="assets/sounds/sai.mp3" preload="auto"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
